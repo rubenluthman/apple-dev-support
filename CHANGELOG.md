@@ -4,4 +4,7 @@ All notable changes to apple-test-support are documented in this file. The forma
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-11-25
+
 - Add `AppleTestSupport` (`waitUntil`, `drainMainQueue`, `NotificationWaiter`, `SwizzleSet`, `SpeedRun`, `IsolatedDefaults`) and `AppleTestSupportAppKit` (`TestWindow`, `WindowBag`, `WindowScope`, `PixelProbe`).
+- Requires macOS 14 and iOS 17, the versions Swift Testing needs.
