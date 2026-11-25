@@ -4,6 +4,8 @@ All notable changes to apple-test-support are documented in this file. The forma
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-11-25
+
 - `SwizzleSet` accepts inherited methods again; the copy it adds to the subclass follows the superclass when nothing wraps it.
 
 ## [0.1.0] - 2026-11-25

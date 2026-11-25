@@ -14,7 +14,7 @@ Requires Swift 6.1 or later and Swift Testing. Minimum OS: macOS 14 and iOS 17, 
 ## Install
 
 ```swift
-.package(url: "<repository URL>", from: "0.1.0")
+.package(url: "<repository URL>", from: "0.1.1")
 ```
 
 Add `AppleTestSupport` (macOS and iOS) to a test target, and `AppleTestSupportAppKit` (macOS) when the tests make windows or probe pixels.
