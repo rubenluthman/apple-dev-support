@@ -18,4 +18,12 @@ struct SpeedRunTests {
         run.expect({ evaluated = true; return false }(), { evaluated = true; return "never" }())
         #expect(evaluated == false)
     }
+
+    @Test("expect records an issue with the flag on and a false condition")
+    func expectFailsWithFlag() {
+        let run = SpeedRun(flag: "X", environment: ["X": "1"])
+        withKnownIssue { run.expect(false, "too slow") }
+        withKnownIssue { run.expect(false) }
+        run.expect(true)
+    }
 }

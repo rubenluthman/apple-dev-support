@@ -3,11 +3,15 @@ import Foundation
 /// Polls `condition` on the main actor until it holds or `timeout` passes, and returns whether it holds.
 ///
 /// Use it instead of a fixed sleep: it ends the moment the work lands and waits longer on a loaded machine.
+/// It stops waiting when its task is cancelled, such as by a test time limit.
 /// A test that waits for something to happen should fail when this returns `false`.
 @MainActor
 public func waitUntil(timeout: TimeInterval = 10, _ condition: @MainActor () -> Bool) async -> Bool {
-    let deadline = Date(timeIntervalSinceNow: timeout)
-    while !condition(), Date() < deadline { try? await Task.sleep(nanoseconds: 5_000_000) }
+    let deadline = ContinuousClock.now + .seconds(timeout)
+    while !condition(), ContinuousClock.now < deadline {
+        // A cancelled task's sleep throws without suspending, so stop instead of spinning on the main actor.
+        do { try await Task.sleep(nanoseconds: 5_000_000) } catch { break }
+    }
     return condition()
 }
 

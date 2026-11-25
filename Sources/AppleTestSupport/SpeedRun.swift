@@ -21,12 +21,14 @@ public struct SpeedRun: Sendable {
     }
 
     /// Like `#expect`, but evaluated only in the speed run.
+    ///
+    /// A failure shows `condition()`, not the caller's expression, so pass a message that says what was expected.
     public func expect(
         _ condition: @autoclosure () -> Bool,
-        _ message: @autoclosure () -> String = "",
+        _ message: @autoclosure () -> String? = nil,
         sourceLocation: SourceLocation = #_sourceLocation
     ) {
         guard isEnabled else { return }
-        #expect(condition(), Comment(rawValue: message()), sourceLocation: sourceLocation)
+        #expect(condition(), message().map { Comment(rawValue: $0) }, sourceLocation: sourceLocation)
     }
 }

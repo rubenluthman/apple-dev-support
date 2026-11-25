@@ -8,6 +8,7 @@ import Foundation
 public final class NotificationWaiter {
     /// How many posts arrived since creation.
     public private(set) var count = 0
+    // Safe: written once in `init`, read only in `deinit`, after every other use has ended.
     nonisolated(unsafe) private var observer: NSObjectProtocol?
 
     public init(_ name: Notification.Name, object: AnyObject? = nil) {
