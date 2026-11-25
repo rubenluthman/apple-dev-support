@@ -22,3 +22,5 @@ Replacements must target the class that defines the method. `class_replaceMethod
 ## Tests
 
 All tests are host-native (`swift test`) and run without a simulator.
+
+The exit tests, which check that a helper stops the process, need Swift 6.2 or later and run on macOS only. To run `AppleTestSupportTests` on an iOS simulator, use a local scheme whose test action holds only that target: the package's own scheme also builds the macOS-only AppKit target and fails.

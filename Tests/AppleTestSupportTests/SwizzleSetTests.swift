@@ -57,6 +57,8 @@ struct SwizzleSetTests {
         #expect(!set.isInstalled)
     }
 
+    #if os(macOS)
+    // Exit tests spawn a child process, which Swift Testing supports on macOS only.
     @Test("replacing an inherited method stops the process")
     func inheritedMethodStops() async {
         await #expect(processExitsWith: .failure) {
@@ -64,6 +66,7 @@ struct SwizzleSetTests {
             SwizzleSet().replace(SwizzleDerived.self, NSSelectorFromString("amount"), with: block)
         }
     }
+    #endif
 
     @Test("an overriding subclass swizzles and restores while the superclass is untouched")
     func overridingSubclass() {
