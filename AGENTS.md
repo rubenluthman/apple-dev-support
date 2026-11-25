@@ -20,9 +20,9 @@ scripts/install-hooks.sh      # once after cloning
 
 ## Targets
 
-- `AppleTestSupport` – Foundation only; builds for macOS and iOS.
+- `AppleTestSupport` – Foundation, the Objective-C runtime and Swift Testing; builds for macOS and iOS.
 - `AppleTestSupportAppKit` – AppKit; macOS only.
-- The minimum OS of each platform is the oldest the code needs, so a dependent never has to raise its own. Raise it only when a new helper needs a newer API.
+- The minimum OS (macOS 14, iOS 17) is what Swift Testing needs. Raise it only when a new helper needs a newer API.
 
 ## Rules
 

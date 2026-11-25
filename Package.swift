@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "apple-test-support",
-    platforms: [.macOS(.v10_15), .iOS(.v15)],
+    platforms: [.macOS(.v14), .iOS(.v17)],
     products: [
         .library(name: "AppleTestSupport", targets: ["AppleTestSupport"]),
         .library(name: "AppleTestSupportAppKit", targets: ["AppleTestSupportAppKit"]),

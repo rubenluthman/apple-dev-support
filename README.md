@@ -9,7 +9,7 @@ Small helpers that keep Apple app tests honest. They solve problems that show up
 - A method swizzle left behind changes every later test.
 - A pixel test that counts "not white" calls a blank dark canvas all ink.
 
-Requires Swift 6.1 or later and Swift Testing. Minimum OS: macOS 10.15 and iOS 15; the oldest the code needs, so adding the package never raises a dependent's own minimum.
+Requires Swift 6.1 or later and Swift Testing. Minimum OS: macOS 14 and iOS 17, because Swift Testing and XCTest need them, so every test bundle already meets it.
 
 ## Install
 
