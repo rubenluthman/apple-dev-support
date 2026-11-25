@@ -4,6 +4,8 @@ All notable changes to apple-test-support are documented in this file. The forma
 
 ## [Unreleased]
 
+- `SwizzleSet` accepts inherited methods again; the copy it adds to the subclass follows the superclass when nothing wraps it.
+
 ## [0.1.0] - 2026-11-25
 
 - Add `AppleTestSupport` (`waitUntil`, `drainMainQueue`, `NotificationWaiter`, `SwizzleSet`, `SpeedRun`, `IsolatedDefaults`) and `AppleTestSupportAppKit` (`TestWindow`, `WindowBag`, `WindowScope`, `PixelProbe`).
