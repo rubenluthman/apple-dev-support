@@ -20,6 +20,21 @@ struct TestWindowTests {
         #expect(window.ignoresMouseEvents)
         #expect(visible.contains(window.frame))
     }
+
+    @Test("fitIntoScreen clamps a window placed past the top-right edge back inside the visible frame")
+    func clampsTopRight() throws {
+        let visible = try #require(NSScreen.main?.visibleFrame)
+        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 200, height: 150), styleMask: [.titled], backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        defer { window.close() }
+        // AppKit constrains the frame given at init, so place the window afterward.
+        window.setFrameOrigin(NSPoint(x: visible.maxX + 500, y: visible.maxY + 500))
+        #expect(visible.contains(window.frame) == false)
+        TestWindow.fitIntoScreen(window)
+        #expect(visible.contains(window.frame))
+        #expect(window.frame.maxX == visible.maxX)
+        #expect(window.frame.maxY == visible.maxY)
+    }
 }
 
 @Suite("WindowScope")
@@ -82,4 +97,34 @@ struct WindowScopeTests {
         let window = TestWindow.make()
         window.close()
     }
+}
+
+/// Records the windows made by tests in `ScopeTraitTests`, so a later test can see they were closed.
+@MainActor
+private enum ScopeLog {
+    static var windows: [NSWindow] = []
+}
+
+/// The trait applied for real, not through `WindowScope.run`.
+///
+/// A test cannot look at its own scope's end, so the tests are serialized and each one checks the windows that
+/// earlier tests of the suite left in `ScopeLog`. Swift Testing does not promise an order, so the tests are
+/// identical: whichever runs second or third checks the others. The first has nothing to check, which is why
+/// it also asserts that a bag is current, so the trait's presence is proven in every test.
+@Suite("WindowScope trait", .windowScope, .serialized)
+@MainActor
+struct WindowScopeTraitTests {
+    private func runOne() {
+        #expect(WindowBag.current != nil)
+        for earlier in ScopeLog.windows { #expect(earlier.isVisible == false) }
+        let window = TestWindow.make()
+        window.orderFront(nil)
+        #expect(window.isVisible)
+        #expect(WindowBag.current?.allWindows.contains { $0 === window } == true)
+        ScopeLog.windows.append(window)
+    }
+
+    @Test func first() { runOne() }
+    @Test func second() { runOne() }
+    @Test func third() { runOne() }
 }
