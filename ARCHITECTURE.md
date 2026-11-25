@@ -19,6 +19,10 @@ Two library targets, each with a matching test target.
 
 A replacement on a class that only inherits the method adds a copy to the subclass, and the Objective-C runtime cannot remove an added method. `SwizzleSet` keeps one process-wide table of these copies (an `NSLock`-guarded static), with a count of live replacements per copy across all sets. After every `replace` and `uninstall`, each copy with no live replacement is set to its superclass's current implementation, ancestors before descendants, so an unwrapped copy behaves like inheritance. A replacement on a class that already has a copy counts as live, so a resync never overwrites it. A swizzle made outside `SwizzleSet` on the superclass doesn't reach a subclass that has a copy.
 
+## Timing statistics
+
+`median` and `p95` are properties on `Sequence<Double>`, next to `SpeedRun`. They return `nil` for an empty sequence, so a run that measured nothing fails at the caller's unwrap instead of passing a budget with a made-up zero. Both return a measured sample: the median of an even count is the upper middle sample, and p95 is the sample at index `Int(count * 0.95)`, capped at the last. Projects that moved off their own copies keep the same numbers as before, so recorded baselines stay comparable.
+
 ## Tests
 
 All tests are host-native (`swift test`) and run without a simulator.

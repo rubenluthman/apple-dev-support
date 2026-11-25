@@ -32,3 +32,22 @@ public struct SpeedRun: Sendable {
         #expect(condition(), message().map { Comment(rawValue: $0) }, sourceLocation: sourceLocation)
     }
 }
+
+/// Summary statistics for timing samples.
+///
+/// Both are `nil` for an empty sequence. A test that measured nothing must not pass a speed budget with a made-up
+/// zero, so the caller unwraps with `try #require(samples.median)` and an empty run fails there.
+extension Sequence<Double> {
+    /// The middle sample. With an even count it is the upper of the two middle samples, not their mean, so the
+    /// result is always a sample that was measured.
+    public var median: Double? {
+        let sorted = self.sorted()
+        return sorted.isEmpty ? nil : sorted[sorted.count / 2]
+    }
+
+    /// The sample at index `Int(count * 0.95)`, capped at the last one. For 100 samples that is the 96th smallest.
+    public var p95: Double? {
+        let sorted = self.sorted()
+        return sorted.isEmpty ? nil : sorted[Swift.min(sorted.count - 1, Int(Double(sorted.count) * 0.95))]
+    }
+}

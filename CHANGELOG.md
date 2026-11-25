@@ -2,7 +2,9 @@
 
 All notable changes to apple-test-support are documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
-## [Unreleased]
+## [0.1.2] - 2026-11-25
+
+- Add `median` and `p95` for timing samples (`[Double].median`, `.p95`), both `nil` for an empty list.
 
 ## [0.1.1] - 2026-11-25
 

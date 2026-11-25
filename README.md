@@ -27,7 +27,7 @@ Add `AppleTestSupport` (macOS and iOS) to a test target, and `AppleTestSupportAp
 | `drainMainQueue()` | Let work already queued on the main queue run, before asserting that something did not change. |
 | `NotificationWaiter` | Count posts of one notification and wait for the post a test triggered. |
 | `SwizzleSet` | Replace instance-method implementations and restore them in reverse order. |
-| `SpeedRun` | `SpeedRun(flag:).expect` checks a condition only when the environment variable you name is `1`. |
+| `SpeedRun` | `SpeedRun(flag:).expect` checks a condition only when the environment variable you name is `1`. `samples.median` and `samples.p95` summarize timing samples, and are `nil` for an empty list. |
 | `IsolatedDefaults` | Point `UserDefaults.standard` at a throwaway suite for the whole process. |
 
 ```swift
