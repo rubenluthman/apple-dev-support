@@ -17,6 +17,8 @@ Two library targets, each with a matching test target.
 
 `SwizzleSet` records an undo closure per replacement and runs them in reverse, so stacked swizzles of one method unwind correctly.
 
+Replacements must target the class that defines the method. `class_replaceMethod` on a subclass that only inherits the method adds a copy to the subclass, and the Objective-C runtime cannot remove an added method, so `uninstall()` could not undo it. With stacked swizzles (superclass first, then subclass) the superclass's replacement would stay on the subclass for the rest of the process. `replace` stops with `preconditionFailure` in that case and names the defining class.
+
 ## Tests
 
 All tests are host-native (`swift test`) and run without a simulator.

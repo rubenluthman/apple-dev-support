@@ -4,7 +4,9 @@ Open work for apple-test-support.
 
 ## Active
 
-- read: `SwizzleSet` leaves a stale wrapper after swizzling an inherited method – swizzle a method on a superclass, then the same inherited method on a subclass, call `uninstall()`, and the subclass keeps the superclass's replacement for the rest of the process. Its doc comment says inherited methods restore cleanly (`Sources/AppleTestSupport/SwizzleSet.swift`, `ARCHITECTURE.md`).
+<<<<<<< HEAD
+=======
+>>>>>>> a566ee6 (fix(swizzle): stop when replacing an inherited method)
 - read: `IsolatedDefaults.install(at:)` returns silently when it cannot install – a `nil` suite or method lookup leaves `UserDefaults.standard` as the host's real settings with no error (`Sources/AppleTestSupport/IsolatedDefaults.swift`).
 - `IsolatedDefaultsTests` has checks that pass while checking nothing: it reads the domain named `Bundle.main.bundleIdentifier ?? ""`, and `preferencesPlistExists()` turns a listing error into "no plist" (`Tests/AppleTestSupportTests/IsolatedDefaultsTests.swift`).
 - Run `IsolatedDefaults` on an iOS simulator: README claims iOS support, and a suite named by an absolute path has never run there.
