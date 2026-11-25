@@ -1,0 +1,63 @@
+# apple-test-support
+
+Small helpers that keep Apple app tests honest. They solve problems that show up as soon as tests run inside a real app or share a screen:
+
+- A test bundle hosted by an app writes the app's real `UserDefaults`, so a test changes the settings of whoever runs it.
+- Tests open windows on the real screen and never close them, or close windows other tests own.
+- A fixed `sleep` is too short on a busy machine and wasted time on a quiet one.
+- A speed assertion fails a commit because the machine was busy.
+- A method swizzle left behind changes every later test.
+- A pixel test that counts "not white" calls a blank dark canvas all ink.
+
+Requires Swift 6.1 or later and Swift Testing.
+
+## Install
+
+```swift
+.package(url: "<repository URL>", from: "0.1.0")
+```
+
+Add `AppleTestSupport` (macOS and iOS) to a test target, and `AppleTestSupportAppKit` (macOS) when the tests make windows or probe pixels.
+
+## AppleTestSupport
+
+| Helper | Use |
+| :--- | :--- |
+| `waitUntil(timeout:_:)` | Poll a condition on the main actor until it holds or the timeout passes. |
+| `drainMainQueue()` | Let work already queued on the main queue run, before asserting that something did not change. |
+| `NotificationWaiter` | Count posts of one notification and wait for the post a test triggered. |
+| `SwizzleSet` | Replace instance-method implementations and restore them in reverse order. |
+| `SpeedRun` | `SpeedRun(flag:).expect` checks a condition only when the environment variable you name is `1`. |
+| `IsolatedDefaults` | Point `UserDefaults.standard` at a throwaway suite for the whole process. |
+
+```swift
+// Once, in the test bundle's principal class:
+MainActor.assumeIsolated { IsolatedDefaults.install() }
+
+// In a test:
+#expect(await waitUntil { model.isReady })
+```
+
+`IsolatedDefaults.install()` names the suite by an absolute path in a temporary folder. A suite named like a bundle identifier leaves a plist in `~/Library/Preferences` that `removePersistentDomain` does not remove.
+
+## AppleTestSupportAppKit
+
+| Helper | Use |
+| :--- | :--- |
+| `TestWindow.make(…)` | The one way a test makes an `NSWindow`: kept alive on close, ignoring the mouse, inside the main screen. |
+| `.windowScope` | A Swift Testing trait that closes every window a test made when the test ends, even when it throws. |
+| `WindowBag` | The windows one test made; `forget(_:)` removes one a test closes itself. |
+| `PixelProbe.inkPixelCount(in:rect:)` | Count pixels that differ from the background, so a blank canvas is 0 in Light and Dark. |
+
+```swift
+@Suite(.windowScope) @MainActor struct EditorTests {
+    @Test func opens() {
+        let window = TestWindow.make()
+        // …
+    }
+}
+```
+
+## License
+
+MIT.

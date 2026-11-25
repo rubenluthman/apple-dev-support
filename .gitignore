@@ -1,0 +1,23 @@
+.build/
+.swiftpm/
+.DS_Store
+DerivedData/
+*.xcodeproj
+.vale/styles/HouseStyle/
+.claude/worktrees/
+*.trace
+*.profraw
+
+# Secret files (commit-checks baseline)
+.env
+.env.*
+.dev.vars*
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+id_*
+
+# Personal and short-lived notes
+docs/private/
