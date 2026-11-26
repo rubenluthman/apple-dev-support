@@ -9,13 +9,14 @@ Small helpers that keep Apple app tests honest. They solve problems that show up
 - A speed assertion fails a commit because the machine was busy.
 - A method swizzle left behind changes every later test.
 - A pixel test that counts "not white" calls a blank dark canvas all ink.
+- A random test fails with a seed nobody can find in the log, or with hundreds of steps when three would show the bug.
 
 Requires Swift 6.1 or later and Swift Testing. Minimum OS: macOS 14 and iOS 17, because Swift Testing and XCTest need them, so every test bundle already meets it.
 
 ## Install
 
 ```swift
-.package(url: "<repository URL>", from: "0.1.1")
+.package(url: "<repository URL>", from: "0.1.4")
 ```
 
 Add `AppleTestSupport` (macOS and iOS) to a test target, and `AppleTestSupportAppKit` (macOS) when the tests make windows or probe pixels.
@@ -30,6 +31,9 @@ Add `AppleTestSupport` (macOS and iOS) to a test target, and `AppleTestSupportAp
 | `SwizzleSet` | Replace instance-method implementations and restore them in reverse order. |
 | `SpeedRun` | `SpeedRun(flag:).expect` checks a condition only when the environment variable you name is `1`. `samples.median` and `samples.p95` summarize timing samples, and are `nil` for an empty list. |
 | `IsolatedDefaults` | Point `UserDefaults.standard` at a throwaway suite for the whole process. |
+| `SplitMix64` | A seeded random number generator: one seed gives the same sequence on every platform. |
+| `TestSeed` | A seed with an optional label; `seed.comment` puts `seed 42 (editing)` in a failure message, and `seed.generator` replays it. |
+| `shrink(_:stillFails:)` | Cut a failing list of steps down to one where removing any single step makes the failure go away. |
 
 ```swift
 // Once, in the test bundle's principal class:
@@ -40,6 +44,23 @@ MainActor.assumeIsolated { IsolatedDefaults.install() }
 ```
 
 `IsolatedDefaults.install()` names the suite by an absolute path in a temporary folder. A suite named like a bundle identifier leaves a plist in `~/Library/Preferences` that `removePersistentDomain` does not remove.
+
+### Random tests that can be replayed
+
+```swift
+@Test(arguments: [1, 2, 3] as [UInt64])
+func editsKeepTheInvariant(_ value: UInt64) throws {
+    let seed = TestSeed(value, label: "editing")
+    var rng = seed.generator
+    let steps = (0..<300).map { _ in Step.random(using: &rng) }
+    if failure(after: steps) {
+        let minimal = try shrink(steps) { failure(after: $0) }
+        Issue.record("\(seed): fails after \(minimal)")
+    }
+}
+```
+
+`shrink` drops chunks of steps, then single steps, and keeps their order. The result is a list where no single step can go, not always the shortest list. It throws `ShrinkInputDoesNotFail` when the steps it is given pass.
 
 ## AppleTestSupportAppKit
 
