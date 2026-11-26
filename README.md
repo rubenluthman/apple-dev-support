@@ -78,6 +78,7 @@ Limits:
 - A shifted window has no screen of its own. `window.screen` returns the main screen for it.
 - `convertToScreen(_:)` and `NSEvent.mouseLocation` use physical coordinates, so they do not match the logical frame.
 - A panel another process shows, such as a system dialog, is not touched.
+- AppKit's frame constraint (`constrainFrameRect(_:to:)`) returns a managed window's frame unchanged, so a test of that constraint sees no effect.
 - The hook swizzles `NSWindow` for the rest of the process. `OffscreenWindows.uninstall()` removes it and moves shifted windows back; a host never needs it.
 
 ## License
