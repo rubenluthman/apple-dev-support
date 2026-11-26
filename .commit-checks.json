@@ -1,0 +1,16 @@
+{
+  "version": "v0.5.2",
+  "commit": "249f2e11dd6ca36535d23eb565f06690cfd68066",
+  "source": "https://github.com/rubenluthman/commit-checks.git",
+  "visibility": "going-public",
+  "email_allow": [],
+  "allow": [],
+  "docs_only": {
+    "paths": ["*.md", "LICENSE"],
+    "except": ["Sources/*", "Tests/*"]
+  },
+  "vale": {
+    "globs": ["*.md", "*.swift"],
+    "exclude": []
+  }
+}
