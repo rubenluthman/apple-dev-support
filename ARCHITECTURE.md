@@ -13,6 +13,10 @@ Two library targets, each with a matching test target.
 
 `TestWindow.make` adds each window to the current `WindowBag`, a task-local set by the `.windowScope` trait. A test closes only windows it made. Nothing sweeps `NSApp.windows` or `NSDocumentController.shared`, which belong to the host and to other tests.
 
+## Off-screen windows
+
+`OffscreenWindows` swizzles `NSWindow` through `SwizzleSet`: `order(_:relativeTo:)`, `frame`, the frame setters, `constrainFrameRect(_:to:)` and `screen`. A window is managed once it is visible or already shifted. Ordering one in shifts its physical frame left by a fixed offset (the width of all displays together plus 40,000 points), so it never reaches a display, and windows keep their size and relative positions. Sheets and child windows go through the same rule. `frame` subtracts the offset and the setters add it, so a frame a test sets reads back unchanged. The offset is added only to frames that are not physical yet (their x is not left of a threshold half an offset past the displays), which makes every setter idempotent when AppKit calls one setter from another. The constraint returns the rect it gets for a managed window. Install moves the visible windows, parents first, because a move carries children along.
+
 ## Swizzles
 
 `SwizzleSet` records an undo closure per replacement and runs them in reverse, so stacked swizzles of one method unwind correctly.

@@ -4,6 +4,7 @@ Small helpers that keep Apple app tests honest. They solve problems that show up
 
 - A test bundle hosted by an app writes the app's real `UserDefaults`, so a test changes the settings of whoever runs it.
 - Tests open windows on the real screen and never close them, or close windows other tests own.
+- An app-hosted run keeps its windows on the display for minutes, so the Mac is unusable while tests run.
 - A fixed `sleep` is too short on a busy machine and wasted time on a quiet one.
 - A speed assertion fails a commit because the machine was busy.
 - A method swizzle left behind changes every later test.
@@ -44,7 +45,8 @@ MainActor.assumeIsolated { IsolatedDefaults.install() }
 
 | Helper | Use |
 | :--- | :--- |
-| `TestWindow.make(…)` | The one way a test makes an `NSWindow`: kept alive on close, ignoring the mouse, inside the main screen. |
+| `TestWindow.make(…)` | The one way a test makes an `NSWindow`: kept alive on close, ignoring the mouse, with a frame inside the main screen (see `OffscreenWindows` for where it is physically). |
+| `OffscreenWindows.install(showWindowsFlag:)` | Keep every window of a test host off all displays. |
 | `.windowScope` | A Swift Testing trait that closes every window a test made when the test ends, even when it throws. |
 | `WindowBag` | The windows one test made; `forget(_:)` removes one a test closes itself. |
 | `PixelProbe.inkPixelCount(in:rect:)` | Count pixels that differ from the background, so a blank canvas is 0 in Light and Dark. |
@@ -57,6 +59,26 @@ MainActor.assumeIsolated { IsolatedDefaults.install() }
     }
 }
 ```
+
+### Keeping test windows off the screen
+
+A test bundle hosted by an app opens real windows, and they stay on the display for the whole run. Install the hook once, from the test bundle's principal class:
+
+```swift
+MainActor.assumeIsolated {
+    OffscreenWindows.install(showWindowsFlag: "MYAPP_SHOW_TEST_WINDOWS")
+}
+```
+
+Every window the host orders in is then moved to a fixed offset left of all displays: top-level windows, sheets, child windows and helper windows. The windows are real. They draw, render through `cacheDisplay` and keep their backing scale, so tests still pass; the window server just has nothing to show. Windows that are already on a display when you install are moved too. Set the environment variable you named to `1` to skip the install and watch the windows while debugging. Calling `install` again does nothing.
+
+A test that sets a frame and reads it back gets the same frame. The hook keeps a logical frame (what `window.frame` and the frame setters use, as if the window were on screen) and a physical frame (what the window server holds, shifted by the offset). `OffscreenWindows.physicalFrame(of:)` returns the physical one. `TestWindow.make` still fits the logical frame inside the main screen.
+
+Limits:
+- A shifted window has no screen of its own. `window.screen` returns the main screen for it.
+- `convertToScreen(_:)` and `NSEvent.mouseLocation` use physical coordinates, so they do not match the logical frame.
+- A panel another process shows, such as a system dialog, is not touched.
+- The hook swizzles `NSWindow` for the rest of the process. `OffscreenWindows.uninstall()` removes it and moves shifted windows back; a host never needs it.
 
 ## License
 
