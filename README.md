@@ -7,7 +7,7 @@ Requires Swift 6.1 or later. Minimum OS: macOS 13 and iOS 16, because `Duration`
 ## Install
 
 ```swift
-.package(url: "<repository URL>", from: "0.1.0")
+.package(url: "<repository URL>", from: "0.1.1")
 ```
 
 Add the `AppleAppSupport` product to a target.
