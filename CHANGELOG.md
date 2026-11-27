@@ -2,7 +2,7 @@
 
 All notable changes to apple-dev-support (called apple-app-support before 0.2.0) are documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
-## [0.2.0] - Unreleased
+## [0.2.0] - 2026-11-27
 
 - The package is now apple-dev-support.
 - The test helpers moved in from apple-test-support (its 0.1.4 release) with the same product names: `AppleTestSupport` and `AppleTestSupportAppKit`.
