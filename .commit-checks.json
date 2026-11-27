@@ -6,11 +6,33 @@
   "email_allow": [],
   "allow": [],
   "docs_only": {
-    "paths": ["*.md", "LICENSE"],
-    "except": ["Sources/*", "Tests/*"]
+    "paths": [
+      "*.md",
+      "LICENSE"
+    ],
+    "except": [
+      "Sources/*",
+      "Tests/*"
+    ]
   },
   "vale": {
-    "globs": ["*.md", "*.swift"],
+    "globs": [
+      "*.md",
+      "*.swift"
+    ],
     "exclude": []
+  },
+  "release": {
+    "source": {
+      "type": "regex",
+      "path": "CHANGELOG.md",
+      "pattern": "(?m)\\A[\\s\\S]*?^## \\[(\\d+\\.\\d+\\.\\d+)\\]"
+    },
+    "changelog": "CHANGELOG.md",
+    "code": [
+      "Package.swift",
+      "Sources/*",
+      "Tests/*"
+    ]
   }
 }

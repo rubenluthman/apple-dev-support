@@ -1,8 +1,12 @@
 # Changelog
 
-All notable changes to apple-app-support are documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
+All notable changes to apple-dev-support (called apple-app-support before 0.2.0) are documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
 ## [0.2.0] - Unreleased
+
+- The package is now apple-dev-support.
+- The test helpers moved in from apple-test-support (its 0.1.4 release) with the same product names: `AppleTestSupport` and `AppleTestSupportAppKit`.
+- The minimum OS is now macOS 14 and iOS 17 for the whole package, the versions Swift Testing needs.
 
 ## [0.1.2] - 2026-11-27
 

@@ -2,24 +2,20 @@
 import PackageDescription
 
 let package = Package(
-    name: "apple-app-support",
-    platforms: [.macOS(.v13), .iOS(.v16)],
+    name: "apple-dev-support",
+    // Package-wide: Swift Testing, which AppleTestSupport uses, is built for macOS 14 and iOS 17.
+    platforms: [.macOS(.v14), .iOS(.v17)],
     products: [
         .library(name: "AppleAppSupport", targets: ["AppleAppSupport"]),
-    ],
-    dependencies: [
-        // Test helpers; only the test target uses them. `.upToNextMinor`, not `exact`, so an app that pins another
-        // 0.1.x of apple-test-support still resolves.
-        .package(url: "https://github.com/rubenluthman/apple-test-support", .upToNextMinor(from: "0.1.4")),
+        .library(name: "AppleTestSupport", targets: ["AppleTestSupport"]),
+        .library(name: "AppleTestSupportAppKit", targets: ["AppleTestSupportAppKit"]),
     ],
     targets: [
         .target(name: "AppleAppSupport"),
-        .testTarget(
-            name: "AppleAppSupportTests",
-            dependencies: [
-                "AppleAppSupport",
-                .product(name: "AppleTestSupport", package: "apple-test-support"),
-            ]
-        ),
+        .target(name: "AppleTestSupport"),
+        .target(name: "AppleTestSupportAppKit", dependencies: ["AppleTestSupport"]),
+        .testTarget(name: "AppleAppSupportTests", dependencies: ["AppleAppSupport", "AppleTestSupport"]),
+        .testTarget(name: "AppleTestSupportTests", dependencies: ["AppleTestSupport"]),
+        .testTarget(name: "AppleTestSupportAppKitTests", dependencies: ["AppleTestSupportAppKit"]),
     ]
 )
