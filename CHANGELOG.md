@@ -2,6 +2,10 @@
 
 All notable changes to apple-app-support are documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
+## [Unreleased]
+
+- Fix `DebouncedAction`: a maximum-wait timer from an ended burst could fire the next burst early.
+
 ## [0.1.1] - 2026-11-26
 
 - An app that pins another 0.1.x release of apple-test-support can now take this package; it no longer needs exactly 0.1.4.

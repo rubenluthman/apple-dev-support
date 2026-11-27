@@ -16,6 +16,7 @@ public final class DebouncedAction {
     private var dirty = false
     private var idleTask: Task<Void, Never>?
     private var maxWaitTask: Task<Void, Never>?
+    private var burst: UInt64 = 0
     private let idleDelay: Duration
     private let maxWait: Duration?
     private let sleep: Sleep
@@ -52,9 +53,14 @@ public final class DebouncedAction {
             self.fire(synchronous: false)
         }
         if let maxWait, maxWaitTask == nil {
+            burst &+= 1
+            let currentBurst = burst
             maxWaitTask = Task { @MainActor [weak self] in
                 do { try await sleep(maxWait) } catch { return }
-                self?.fire(synchronous: false)
+                // The sleep can return just before cancel(), flush() or runImmediately() ends this burst; a
+                // new burst must not be fired early by the old timer.
+                guard let self, self.burst == currentBurst, self.maxWaitTask != nil else { return }
+                self.fire(synchronous: false)
             }
         }
     }

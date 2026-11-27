@@ -79,6 +79,21 @@ private final class Recorder {
         #expect(recorder.runs.count == 1)
     }
 
+    @Test func anEndedBurstsMaxWaitTimerDoesNotFireTheNextBurst() async throws {
+        // The old timer's sleep returns, then the burst ends and a new one starts before the task resumes.
+        let sleeper = ManualSleep(honorsCancellation: false)
+        let recorder = Recorder()
+        let action = make(sleeper, maxWait: longest, into: recorder)
+        action.touch()
+        #expect(await waitUntil { sleeper.waiting(longest) == 1 })
+        sleeper.release(longest)
+        action.cancel()
+        action.touch()
+        #expect(await waitUntil { sleeper.waiting(longest) == 1 })
+        for _ in 0..<10 { await Task.yield() }
+        #expect(recorder.runs.isEmpty)
+    }
+
     @Test func flushRunsAPendingActionOnce() async throws {
         let sleeper = ManualSleep()
         let recorder = Recorder()
