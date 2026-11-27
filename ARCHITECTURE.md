@@ -27,6 +27,12 @@ A replacement on a class that only inherits the method adds a copy to the subcla
 
 `median` and `p95` are properties on `Sequence<Double>`, next to `SpeedRun`. They return `nil` for an empty sequence, so a run that measured nothing fails at the caller's unwrap instead of passing a budget with a made-up zero. Both return a measured sample: the median of an even count is the upper middle sample, and p95 is the sample at index `Int(count * 0.95)`, capped at the last. Projects that moved off their own copies keep the same numbers as before, so recorded baselines stay comparable.
 
+## Seeded random tests
+
+`SplitMix64` is a `RandomNumberGenerator` whose sequence depends only on its seed, so one seed replays the same run on every platform. `TestSeed` carries the seed and an optional label. Its `comment` puts both into a failure message, and its `generator` starts a fresh `SplitMix64` at that seed. A failure in the log is then enough to replay it.
+
+`shrink` is delta debugging over a list of steps: it drops chunks (halves, then quarters and so on), then single steps, and keeps a removal whenever the check still fails. It knows nothing about what a step is. The result is a list where no single step can go, not always the shortest. Steps that pass at the start throw `ShrinkInputDoesNotFail`, so a test can't report a shrunk failure that never failed.
+
 ## Tests
 
 All tests are host-native (`swift test`) and run without a simulator.

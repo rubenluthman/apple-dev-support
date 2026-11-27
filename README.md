@@ -67,6 +67,7 @@ func editsKeepTheInvariant(_ value: UInt64) throws {
 | Helper | Use |
 | :--- | :--- |
 | `TestWindow.make(…)` | The one way a test makes an `NSWindow`: kept alive on close, ignoring the mouse, with a frame inside the main screen (see `OffscreenWindows` for where it is physically). |
+| `TestWindow.fitIntoScreen(_:)` | Move a window, and shrink it if it is too large, so its frame is inside the main screen's visible frame. `make` already does this. |
 | `OffscreenWindows.install(showWindowsFlag:)` | Keep every window of a test host off all displays. |
 | `.windowScope` | A Swift Testing trait that closes every window a test made when the test ends, even when it throws. |
 | `WindowBag` | The windows one test made; `forget(_:)` removes one a test closes itself. |
