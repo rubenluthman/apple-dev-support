@@ -7,4 +7,3 @@
 ## Icebox
 
 - A sandbox-ready `FolderBookmark` (security-scoped bookmarks on macOS), when a sandboxed Mac app needs one.
-- Make the repository public, once the owner says yes. It then needs a continuous integration workflow; while the repository is private, the tests run locally only.
