@@ -17,7 +17,7 @@ The test helpers solve problems that show up as soon as tests run inside a real 
 - A pixel test that counts "not white" calls a blank dark canvas all ink.
 - A random test fails with a seed nobody can find in the log, or with hundreds of steps when three would show the bug.
 
-Requires Swift 6.1 or later. Minimum OS: macOS 14 and iOS 17 for the whole package, because Swift Testing needs them.
+Requires Swift 6.2 or later (Xcode 26 or later). Minimum OS: macOS 14 and iOS 17 for the whole package, because Swift Testing needs them.
 
 ## Install
 

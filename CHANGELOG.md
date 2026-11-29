@@ -4,6 +4,8 @@ All notable changes to apple-dev-support (called apple-app-support before 0.2.0)
 
 ## [0.2.1] - Unreleased
 
+- Requires Swift 6.2 or later (Xcode 26), the version its tests need.
+
 ## [0.2.0] - 2026-11-27
 
 - The package is now apple-dev-support.

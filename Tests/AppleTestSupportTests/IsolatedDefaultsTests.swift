@@ -88,7 +88,7 @@ struct IsolatedDefaultsTests {
     }
 
     #if os(macOS)
-    // Exit tests spawn a child process, which Swift Testing supports on macOS only, and the closure may not
+    // Exit tests spawn a child process, which Swift Testing runs on macOS but not on iOS, and the closure may not
     // capture values, so the path is a literal: nothing can create a folder under /dev/null.
     @Test("an uncreatable location stops the process")
     func uncreatableLocationStops() async {
