@@ -2,6 +2,8 @@
 
 All notable changes to apple-dev-support (called apple-app-support before 0.2.0) are documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
+## [0.2.1] - Unreleased
+
 ## [0.2.0] - 2026-11-27
 
 - The package is now apple-dev-support.
