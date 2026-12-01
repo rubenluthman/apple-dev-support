@@ -16,7 +16,7 @@ scripts/install-hooks.sh      # once after cloning
 - **Name no app, person or machine** in code, docs, tests or commit messages. Suite locations and environment flag names are parameters, never hard-coded.
 - **`README.md` is for a stranger.** It says what each piece does and how to use it, with no internal history.
 - **Public names are an API.** Rename or remove one only after a deprecation (`@available(*, deprecated, renamed:)`) that lasts at least one minor release.
-- **Written public-ready, kept private** until the owner decides otherwise (`docs/adr/0001-public-ready-private-for-now.md`).
+- **Written public-ready, kept private** until the owner decides otherwise.
 - Releases reach consumers through the shared roll-out; never edit a consumer or file an item there.
 
 ## Targets
