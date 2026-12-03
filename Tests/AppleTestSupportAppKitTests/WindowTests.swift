@@ -1,4 +1,5 @@
 import AppKit
+import AppleTestSupport
 import AppleTestSupportAppKit
 import Testing
 
@@ -7,6 +8,10 @@ final class WindowBox: @unchecked Sendable {  // test-only: touched on the main 
 }
 
 private struct Boom: Error {}
+
+private final class WeakWindow: @unchecked Sendable {  // test-only: touched on the main actor
+    weak var window: NSWindow?
+}
 
 @Suite("TestWindow")
 @MainActor
@@ -74,6 +79,38 @@ struct WindowScopeTests {
         }
         #expect(box.windows.count == 1)
         #expect(box.windows[0].isVisible == false)
+    }
+
+    @Test("a window is freed after its scope ends", arguments: [false, true])
+    func freesWindow(orderedIn: Bool) async throws {
+        let box = WeakWindow()
+        try await WindowScope.run {
+            await MainActor.run {
+                let window = TestWindow.make()
+                if orderedIn { window.orderFront(nil) }
+                box.window = window
+            }
+        }
+        await drainMainQueue()
+        #expect(await waitUntil(timeout: 5) { box.window == nil })
+    }
+
+    @Test("a window with a first-responder text view is freed after its scope ends", arguments: [false, true])
+    func freesWindowWithFirstResponder(orderedIn: Bool) async throws {
+        let box = WeakWindow()
+        try await WindowScope.run {
+            await MainActor.run {
+                let window = TestWindow.make()
+                let textView = NSTextView(frame: NSRect(x: 0, y: 0, width: 200, height: 100))
+                window.contentView = textView
+                if orderedIn { window.makeKeyAndOrderFront(nil) }
+                #expect(window.makeFirstResponder(textView))
+                textView.insertText("a", replacementRange: textView.selectedRange())
+                box.window = window
+            }
+        }
+        await drainMainQueue()
+        #expect(await waitUntil(timeout: 5) { box.window == nil })
     }
 
     @Test("forget removes a window from the bag, so scope end does not close it")
