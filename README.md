@@ -69,6 +69,7 @@ On iOS the bookmark is a minimal bookmark. On macOS it is a regular bookmark wit
 | `waitUntil(timeout:_:)` | Poll a condition on the main actor until it holds or the timeout passes. |
 | `drainMainQueue()` | Let work already queued on the main queue run, before asserting that something did not change. |
 | `NotificationWaiter` | Count posts of one notification and wait for the post a test triggered. |
+| `ManualSleep` | A sleep a test releases by hand, so it never waits on the clock. Pass `sleep` where code takes an injectable sleep; `waiting(_:)` counts the waiters, `release(_:)` ends them, and `fire(_:)` yields first so tasks that were just scheduled reach their sleep. |
 | `SwizzleSet` | Replace instance-method implementations and restore them in reverse order. |
 | `SpeedRun` | `SpeedRun(flag:).expect` checks a condition only when the environment variable you name is `1`. `samples.median` and `samples.p95` summarize timing samples, and are `nil` for an empty list. |
 | `IsolatedDefaults` | Point `UserDefaults.standard` at a throwaway suite for the whole process. |
