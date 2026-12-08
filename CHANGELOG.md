@@ -2,7 +2,7 @@
 
 All notable changes to apple-dev-support (called apple-app-support before 0.2.0) are documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
-## [0.2.2] - Unreleased
+## [0.2.2] - 2026-12-08
 
 - `ManualSleep.fire(_:)` now waits until a sleep of that duration is waiting, so a task that reaches its sleep late no longer hangs the test. It records a test failure after a `timeout` (10 seconds by default) when none arrives.
 
