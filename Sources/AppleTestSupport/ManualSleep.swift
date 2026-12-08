@@ -1,4 +1,5 @@
 import Foundation
+import Testing
 
 /// A sleep a test releases by hand, so no test waits on the wall clock.
 public final class ManualSleep: @unchecked Sendable {
@@ -34,11 +35,21 @@ public final class ManualSleep: @unchecked Sendable {
         for waiter in ended { waiter.continuation.resume() }
     }
 
-    /// Lets scheduled tasks start, then ends every waiting sleep of exactly `duration`. Use it when a test
+    /// Waits until a sleep of exactly `duration` is waiting, then ends every such sleep. Use it when a test
     /// triggers work that begins a sleep in a new task: a plain `release` could run before that task waits.
+    ///
+    /// If no such sleep arrives within `timeout` seconds, it records a test failure that names `duration`
+    /// instead of hanging, and releases anyway.
     @MainActor
-    public func fire(_ duration: Duration) async {
-        for _ in 0..<10 { await Task.yield() }
+    public func fire(
+        _ duration: Duration,
+        timeout: TimeInterval = 10,
+        sourceLocation: SourceLocation = #_sourceLocation
+    ) async {
+        let arrived = await waitUntil(timeout: timeout) { self.waiting(duration) > 0 }
+        if !arrived {
+            Issue.record("No sleep of \(duration) was waiting after \(timeout) seconds.", sourceLocation: sourceLocation)
+        }
         release(duration)
     }
 

@@ -16,6 +16,6 @@ let package = Package(
         .target(name: "AppleTestSupportAppKit", dependencies: ["AppleTestSupport"]),
         .testTarget(name: "AppleAppSupportTests", dependencies: ["AppleAppSupport", "AppleTestSupport"]),
         .testTarget(name: "AppleTestSupportTests", dependencies: ["AppleTestSupport"]),
-        .testTarget(name: "AppleTestSupportAppKitTests", dependencies: ["AppleTestSupportAppKit"]),
+        .testTarget(name: "AppleTestSupportAppKitTests", dependencies: ["AppleTestSupport", "AppleTestSupportAppKit"]),
     ]
 )

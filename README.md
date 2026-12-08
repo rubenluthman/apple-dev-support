@@ -22,7 +22,7 @@ Requires Swift 6.2 or later (Xcode 26 or later). Minimum OS: macOS 14 and iOS 17
 ## Install
 
 ```swift
-.package(url: "https://github.com/rubenluthman/apple-dev-support", from: "0.2.0")
+.package(url: "https://github.com/rubenluthman/apple-dev-support", from: "0.2.2")
 ```
 
 Add `AppleAppSupport` to an app target. Add `AppleTestSupport` (macOS and iOS) to a test target, and `AppleTestSupportAppKit` (macOS) when the tests make windows or probe pixels.
@@ -69,7 +69,7 @@ On iOS the bookmark is a minimal bookmark. On macOS it is a regular bookmark wit
 | `waitUntil(timeout:_:)` | Poll a condition on the main actor until it holds or the timeout passes. |
 | `drainMainQueue()` | Let work already queued on the main queue run, before asserting that something did not change. |
 | `NotificationWaiter` | Count posts of one notification and wait for the post a test triggered. |
-| `ManualSleep` | A sleep a test releases by hand, so it never waits on the clock. Pass `sleep` where code takes an injectable sleep; `waiting(_:)` counts the waiters, `release(_:)` ends them, and `fire(_:)` yields first so tasks that were just scheduled reach their sleep. |
+| `ManualSleep` | A sleep a test releases by hand, so it never waits on the clock. Pass `sleep` where code takes an injectable sleep; `waiting(_:)` counts the waiters, `release(_:)` ends them, and `fire(_:timeout:)` waits until a sleep of that duration is waiting, then ends it, and records a test failure if none arrives within the timeout (10 seconds by default). |
 | `SwizzleSet` | Replace instance-method implementations and restore them in reverse order. |
 | `SpeedRun` | `SpeedRun(flag:).expect` checks a condition only when the environment variable you name is `1`. `samples.median` and `samples.p95` summarize timing samples, and are `nil` for an empty list. |
 | `IsolatedDefaults` | Point `UserDefaults.standard` at a throwaway suite for the whole process. |
