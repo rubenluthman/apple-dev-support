@@ -2,7 +2,7 @@
 
 All notable changes to apple-dev-support (called apple-app-support before 0.2.0) are documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
-## [0.2.1] - Unreleased
+## [0.2.1] - 2026-12-08
 
 - Requires Swift 6.2 or later (Xcode 26), the version its tests need.
 - Add `ManualSleep` to `AppleTestSupport`: a sleep a test releases by hand, with `waiting(_:)`, `release(_:)` and `fire(_:)`, which yields before it releases.
