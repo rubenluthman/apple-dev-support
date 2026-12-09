@@ -20,6 +20,17 @@ private final class Recorder {
         }
     }
 
+    /// Waits for the action's timer tasks, and fails instead of hanging when one never ends: a test time limit
+    /// can't end a wait on tasks the test doesn't own.
+    private func settle(_ action: DebouncedAction) async throws {
+        var settled = false
+        Task { @MainActor in
+            await action.settle()
+            settled = true
+        }
+        try #require(await waitUntil(timeout: 5) { settled }, "A timer task never ended.")
+    }
+
     @Test func runsOnceAfterTheIdleDelay() async throws {
         let sleeper = ManualSleep()
         let recorder = Recorder()
@@ -44,7 +55,7 @@ private final class Recorder {
         sleeper.release(idle)
         #expect(await waitUntil { recorder.runs.count == 1 })
         await drainMainQueue()
-        await action.settle()
+        try await settle(action)
         #expect(recorder.runs.count == 1)
         #expect(recorder.runs.first?.generation == 2)
     }
@@ -58,7 +69,7 @@ private final class Recorder {
         action.touch()
         #expect(await waitUntil { sleeper.waiting(idle) == 1 })
         sleeper.release(idle)
-        await action.settle()
+        try await settle(action)
         #expect(recorder.runs.count == 1)
         #expect(action.generation == 3)
     }
@@ -74,7 +85,7 @@ private final class Recorder {
         #expect(await waitUntil { recorder.runs.count == 1 })
         #expect(recorder.runs.first?.generation == 4)
         // The run cancelled the idle timer: nothing more happens.
-        await action.settle()
+        try await settle(action)
         #expect(sleeper.waiting(idle) == 0)
         #expect(recorder.runs.count == 1)
     }
@@ -104,7 +115,7 @@ private final class Recorder {
         #expect(recorder.runs.first?.synchronous == true)
         action.flush()
         #expect(recorder.runs.count == 1)
-        await action.settle()
+        try await settle(action)
         #expect(recorder.runs.count == 1)
     }
 
@@ -123,7 +134,7 @@ private final class Recorder {
         #expect(recorder.runs.count == 1)
         #expect(recorder.runs.first?.generation == 2)
         #expect(recorder.runs.first?.synchronous == false)
-        await action.settle()
+        try await settle(action)
         #expect(sleeper.waiting(idle) == 0 && sleeper.waiting(longest) == 0)
         #expect(recorder.runs.count == 1)
     }
@@ -135,7 +146,7 @@ private final class Recorder {
         action.touch()
         action.cancel()
         action.flush()
-        await action.settle()
+        try await settle(action)
         #expect(recorder.runs.isEmpty)
     }
 
