@@ -2,7 +2,6 @@
 
 ## Active
 
-- Four `ManualSleepTests` (`releases`, `matchesDuration`, `honorsCancellation`, `ignoresCancellation`) still hang on `await task.value` when a broken sleep is never resumed: after `waitUntil` fails, cancel the task or stop with `#require`.
 - `fireWaitsForLateSleep` makes its task late with a fixed 100 ms sleep, which wastes time and, on a busy machine, can let the sleep arrive before `fire` and skip the path it tests. Make the task late with a gate the test opens after `fire` starts.
 - The test helper `Flag` is `@unchecked Sendable` with no comment saying why that is safe.
 
