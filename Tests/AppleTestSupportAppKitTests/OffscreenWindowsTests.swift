@@ -36,7 +36,7 @@ struct OffscreenWindowsTests {
     @Test("a window ordered front lands off every display and keeps its logical frame")
     func orderedFront() throws {
         let screen = try #require(NSScreen.main)
-        try withHook {
+        withHook {
             let window = makeWindow(at: NSPoint(x: screen.visibleFrame.minX + 50, y: screen.visibleFrame.minY + 50))
             defer { window.close() }
             let before = window.frame
@@ -67,7 +67,7 @@ struct OffscreenWindowsTests {
     @Test("AppKit's constraint and later frame changes do not pull a window back, and a frame reads back as set")
     func constraintDoesNotPullBack() throws {
         let screen = try #require(NSScreen.main)
-        try withHook {
+        withHook {
             let window = makeWindow(at: NSPoint(x: screen.visibleFrame.minX + 50, y: screen.visibleFrame.minY + 50))
             defer { window.close() }
             window.orderFront(nil)
@@ -87,7 +87,7 @@ struct OffscreenWindowsTests {
     @Test("a shifted window reports the main screen")
     func screenIsMain() throws {
         let screen = try #require(NSScreen.main)
-        try withHook {
+        withHook {
             let window = makeWindow(at: NSPoint(x: screen.visibleFrame.minX + 50, y: screen.visibleFrame.minY + 50))
             defer { window.close() }
             window.orderFront(nil)
@@ -98,7 +98,7 @@ struct OffscreenWindowsTests {
     @Test("a sheet and its parent stay off every display")
     func sheetStaysOff() throws {
         let screen = try #require(NSScreen.main)
-        try withHook {
+        withHook {
             let parent = makeWindow(at: NSPoint(x: screen.visibleFrame.minX + 50, y: screen.visibleFrame.minY + 200), size: NSSize(width: 500, height: 400))
             let sheet = makeWindow(at: .zero, size: NSSize(width: 300, height: 150))
             defer { parent.close(); sheet.close() }
@@ -114,7 +114,7 @@ struct OffscreenWindowsTests {
     @Test("a child window follows its parent off screen")
     func childStaysOff() throws {
         let screen = try #require(NSScreen.main)
-        try withHook {
+        withHook {
             let parent = makeWindow(at: NSPoint(x: screen.visibleFrame.minX + 50, y: screen.visibleFrame.minY + 200))
             let child = makeWindow(at: NSPoint(x: screen.visibleFrame.minX + 80, y: screen.visibleFrame.minY + 150), size: NSSize(width: 100, height: 60))
             defer { parent.close(); child.close() }
@@ -131,7 +131,7 @@ struct OffscreenWindowsTests {
     @Test("a window still draws while it is off screen")
     func drawsOffscreen() throws {
         let screen = try #require(NSScreen.main)
-        try withHook {
+        withHook {
             let window = makeWindow(at: NSPoint(x: screen.visibleFrame.minX + 50, y: screen.visibleFrame.minY + 50))
             defer { window.close() }
             let view = InkView(frame: NSRect(x: 0, y: 0, width: 300, height: 200))

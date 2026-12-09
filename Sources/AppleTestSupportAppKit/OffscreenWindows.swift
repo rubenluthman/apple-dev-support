@@ -61,7 +61,9 @@ public enum OffscreenWindows {
     public static var offset: CGFloat? { Hook.state?.offset }
 }
 
-private final class HookState: @unchecked Sendable {  // touched on the main thread only
+/// `NSWindow` is main-thread-only, so the swizzled methods run there; a call from another thread traps.
+@MainActor
+private final class HookState {
     let offset: CGFloat
     /// A physical frame starts left of this; a logical one never does.
     let threshold: CGFloat
@@ -119,8 +121,10 @@ private enum Hook {
         let set = state.swizzles
 
         let frameBlock: @convention(block) (NSWindow) -> NSRect = { w in
-            let raw = state.rawFrame(w)
-            return state.isPhysical(raw) ? raw.offsetBy(dx: state.offset, dy: 0) : raw
+            MainActor.assumeIsolated {
+                let raw = state.rawFrame(w)
+                return state.isPhysical(raw) ? raw.offsetBy(dx: state.offset, dy: 0) : raw
+            }
         }
         set.replace(cls, state.frameSelector, with: frameBlock)
 
@@ -138,50 +142,63 @@ private enum Hook {
         let setFrameSel = #selector(NSWindow.setFrame(_:display:))
         let setFrameDisplay = original(setFrameSel, as: SetFrameDisplay.self)
         let b1: @convention(block) (NSWindow, NSRect, Bool) -> Void = { w, r, d in
-            setFrameDisplay(w, setFrameSel, state.physical(r, for: w), d)
+            MainActor.assumeIsolated {
+                setFrameDisplay(w, setFrameSel, state.physical(r, for: w), d)
+            }
         }
         set.replace(cls, setFrameSel, with: b1)
 
         let animSel = #selector(NSWindow.setFrame(_:display:animate:))
         let setFrameAnimate = original(animSel, as: SetFrameAnimate.self)
         let b2: @convention(block) (NSWindow, NSRect, Bool, Bool) -> Void = { w, r, d, a in
-            setFrameAnimate(w, animSel, state.physical(r, for: w), d, a)
+            MainActor.assumeIsolated {
+                setFrameAnimate(w, animSel, state.physical(r, for: w), d, a)
+            }
         }
         set.replace(cls, animSel, with: b2)
 
         let originSel = #selector(NSWindow.setFrameOrigin(_:))
         let setOrigin = original(originSel, as: SetPoint.self)
         let b3: @convention(block) (NSWindow, NSPoint) -> Void = { w, p in
-            setOrigin(w, originSel, state.physical(p, for: w))
+            MainActor.assumeIsolated {
+                setOrigin(w, originSel, state.physical(p, for: w))
+            }
         }
         set.replace(cls, originSel, with: b3)
 
         let topLeftSel = #selector(NSWindow.setFrameTopLeftPoint(_:))
         let setTopLeft = original(topLeftSel, as: SetPoint.self)
         let b4: @convention(block) (NSWindow, NSPoint) -> Void = { w, p in
-            setTopLeft(w, topLeftSel, state.physical(p, for: w))
+            MainActor.assumeIsolated {
+                setTopLeft(w, topLeftSel, state.physical(p, for: w))
+            }
         }
         set.replace(cls, topLeftSel, with: b4)
 
         let constrainSel = #selector(NSWindow.constrainFrameRect(_:to:))
         let constrain = original(constrainSel, as: Constrain.self)
         let b5: @convention(block) (NSWindow, NSRect, NSScreen?) -> NSRect = { w, r, s in
-            if state.isPhysical(r) || state.isManaged(w) { return r }
-            return constrain(w, constrainSel, r, s)
+            MainActor.assumeIsolated {
+                if state.isPhysical(r) || state.isManaged(w) { return r }
+                return constrain(w, constrainSel, r, s)
+            }
         }
         set.replace(cls, constrainSel, with: b5)
 
         let orderSel = #selector(NSWindow.order(_:relativeTo:))
         let order = original(orderSel, as: OrderFn.self)
         let b6: @convention(block) (NSWindow, NSWindow.OrderingMode, Int) -> Void = { w, mode, rel in
-            if mode != .out { state.shift(w) }
-            order(w, orderSel, mode, rel)
+            MainActor.assumeIsolated {
+                if mode != .out { state.shift(w) }
+                order(w, orderSel, mode, rel)
+            }
         }
         set.replace(cls, orderSel, with: b6)
 
         let screenSel = #selector(getter: NSWindow.screen)
         let screen = original(screenSel, as: ScreenFn.self)
         let b7: @convention(block) (NSWindow) -> NSScreen? = { w in
+            MainActor.preconditionIsolated()  // `NSScreen?` is not `Sendable`, so `assumeIsolated` cannot return it
             if let own = screen(w, screenSel) { return own }
             return state.isManaged(w) ? (NSScreen.main ?? NSScreen.screens.first) : nil
         }

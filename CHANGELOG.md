@@ -4,6 +4,8 @@ All notable changes to apple-dev-support (called apple-app-support before 0.2.0)
 
 ## [0.2.3] - Unreleased
 
+- `OffscreenWindows` builds without a concurrency warning.
+
 ## [0.2.2] - 2026-12-08
 
 - `ManualSleep.fire(_:)` now waits until a sleep of that duration is waiting, so a task that reaches its sleep late no longer hangs the test. It records a test failure after a `timeout` (10 seconds by default) when none arrives.
