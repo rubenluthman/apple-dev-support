@@ -22,7 +22,7 @@ Requires Swift 6.2 or later (Xcode 26 or later). Minimum OS: macOS 14 and iOS 17
 ## Install
 
 ```swift
-.package(url: "https://github.com/rubenluthman/apple-dev-support", from: "0.2.2")
+.package(url: "https://github.com/rubenluthman/apple-dev-support", from: "0.2.3")
 ```
 
 Add `AppleAppSupport` to an app target. Add `AppleTestSupport` (macOS and iOS) to a test target, and `AppleTestSupportAppKit` (macOS) when the tests make windows or probe pixels.
