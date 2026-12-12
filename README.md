@@ -1,23 +1,33 @@
 # apple-dev-support
 
-Small pieces of Apple app code and test code that projects would otherwise copy. Three products:
+Swift helpers for Apple apps and their tests. These pieces otherwise get copied from project to project, and the copies drift apart. Here they are written once, tested once and versioned, so every project gets each fix.
 
-- `AppleAppSupport`: app helpers, a debounced action and a folder bookmark store.
-- `AppleTestSupport`: test helpers that keep Apple app tests honest.
-- `AppleTestSupportAppKit`: AppKit test helpers for windows and pixels (macOS only).
+Most of the package is about tests that run inside a real app: tests that must not touch the user's settings or screen, must not wait on the clock, and must fail the same way twice.
 
-The test helpers solve problems that show up as soon as tests run inside a real app or share a screen:
+## What's in it
 
-- A test bundle hosted by an app writes the app's real `UserDefaults`, so a test changes the settings of whoever runs it.
-- Tests open windows on the real screen and never close them, or close windows other tests own.
-- An app-hosted run keeps its windows on the display for minutes, so the Mac is unusable while tests run.
-- A fixed `sleep` is too short on a busy machine and wasted time on a quiet one.
-- A speed assertion fails a commit because the machine was busy.
-- A method swizzle left behind changes every later test.
-- A pixel test that counts "not white" calls a blank dark canvas all ink.
-- A random test fails with a seed nobody can find in the log, or with hundreds of steps when three would show the bug.
+| Library | Platforms | What it gives |
+| :--- | :--- | :--- |
+| `AppleAppSupport` | macOS, iOS | App helpers: an action that runs once changes stop, and a store for a folder the user picked. |
+| `AppleTestSupport` | macOS, iOS | Test helpers for waiting, settings, timing, swizzling and random tests that can be replayed. |
+| `AppleTestSupportAppKit` | macOS | Test helpers for windows and pixels. |
 
-Requires Swift 6.2 or later (Xcode 26 or later). Minimum OS: macOS 14 and iOS 17 for the whole package, because Swift Testing needs them.
+## Problems the test helpers solve
+
+| Problem | Helper |
+| :--- | :--- |
+| A test bundle hosted by an app writes the app's real `UserDefaults`, so running the tests changes the settings of whoever runs them. | `IsolatedDefaults` |
+| An app-hosted run puts its windows on the display for minutes, so the Mac can't be used while tests run. | `OffscreenWindows` |
+| Tests leave windows open, or close windows another test owns. | `TestWindow`, `.windowScope`, `WindowBag` |
+| A fixed `sleep` is too short on a busy machine and wastes time on a quiet one. | `waitUntil`, `NotificationWaiter`, `ManualSleep` |
+| A speed assertion fails a commit because the machine was busy. | `SpeedRun` |
+| A method swizzle left in place changes every later test. | `SwizzleSet` |
+| A pixel test that counts "not white" calls a blank dark canvas all ink. | `PixelProbe` |
+| A random test fails with a seed nobody can find in the log, or with hundreds of steps when three would show the bug. | `TestSeed`, `SplitMix64`, `shrink` |
+
+## Requirements
+
+Swift 6.2 or later (Xcode 26 or later), macOS 14 or iOS 17. The whole package needs those versions because Swift Testing does.
 
 ## Install
 
@@ -25,7 +35,7 @@ Requires Swift 6.2 or later (Xcode 26 or later). Minimum OS: macOS 14 and iOS 17
 .package(url: "https://github.com/rubenluthman/apple-dev-support", from: "0.2.3")
 ```
 
-Add `AppleAppSupport` to an app target. Add `AppleTestSupport` (macOS and iOS) to a test target, and `AppleTestSupportAppKit` (macOS) when the tests make windows or probe pixels.
+Add `AppleAppSupport` to an app target. Add `AppleTestSupport` to a test target, and `AppleTestSupportAppKit` as well when the tests make windows or read pixels.
 
 ## AppleAppSupport
 
