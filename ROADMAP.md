@@ -7,6 +7,8 @@
 
 ## Active in the package
 
+- Two CI jobs the macOS job leaves out: `AppleTestSupportTests` on an iOS simulator, through the test scheme `ARCHITECTURE.md` describes, and `swift test` on the oldest Xcode whose Swift matches `swift-tools-version`, since nothing else tests the declared minimum.
+
 ## Icebox
 
 - Make the whole package work in a sandboxed Mac app: `FolderBookmark` makes and resolves security-scoped bookmarks, and `IsolatedDefaults` keeps its suite inside a sandboxed test host, proven by running the package's tests in a sandboxed host. No consumer's Mac app was sandboxed on 2026-12-10; build it when one is. Prior work: smart-byte/SecureBookmarkStore (MIT, pushed 2026-08-28) `Sources/SecureBookmarkStore/BookmarkStore.swift` lines 270–292 resolves with `.withSecurityScope`, starts access and renews a stale bookmark; mz2/bookmark-storage (MIT, pushed 2023-09-01) `Sources/BookmarkStorage/BookmarkStore.swift` lines 124–130 and 247 does the same. Both confirm the option set and the stale-refresh order `FolderBookmark` needs; neither covers `IsolatedDefaults`.
