@@ -23,7 +23,7 @@ scripts/install-hooks.sh      # once after cloning
 
 - `AppleAppSupport` – Foundation only; builds for macOS and iOS.
 - `AppleTestSupport` – Foundation, the Objective-C runtime and Swift Testing; builds for macOS and iOS.
-- `AppleTestSupportAppKit` – AppKit; macOS only.
+- `AppleTestSupportAppKit` – AppKit, Swift Testing and `AppleTestSupport`; macOS only.
 - The minimum OS (macOS 14, iOS 17) is what Swift Testing needs, and `platforms` covers the whole package. Raise it only when a new piece needs a newer API.
 
 ## Rules
