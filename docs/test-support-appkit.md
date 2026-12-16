@@ -40,3 +40,4 @@ Limits:
 - A panel another process shows, such as a system dialog, is not touched.
 - AppKit's frame constraint (`constrainFrameRect(_:to:)`) returns a managed window's frame unchanged, so a test of that constraint sees no effect.
 - The hook swizzles `NSWindow` for the rest of the process. `OffscreenWindows.uninstall()` removes it and moves shifted windows back; a host never needs it.
+- The first `TestWindow.make` call, or `OffscreenWindows.install`, swizzles `NSApplication.sendEvent(_:)` for the rest of the process to give each event its own autorelease pool. Without it, a window autoreleased while an event is handled stays alive until the process exits.

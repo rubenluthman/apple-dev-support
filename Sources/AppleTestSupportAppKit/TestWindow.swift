@@ -20,6 +20,7 @@ public enum TestWindow {
         backing: NSWindow.BackingStoreType = .buffered,
         defer deferred: Bool = false
     ) -> NSWindow {
+        EventPool.install()
         let window = NSWindow(contentRect: contentRect, styleMask: styleMask, backing: backing, defer: deferred)
         window.isReleasedWhenClosed = false
         window.ignoresMouseEvents = true

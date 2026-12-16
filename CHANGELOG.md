@@ -4,6 +4,8 @@ All notable changes to apple-dev-support (called apple-app-support before 0.2.0)
 
 ## [0.2.4] - Unreleased
 
+- Windows a test closes are now freed while an async test waits: `TestWindow.make` and `OffscreenWindows.install` give each event its own autorelease pool.
+
 ## [0.2.3] - 2026-12-10
 
 - `OffscreenWindows` builds without a concurrency warning.

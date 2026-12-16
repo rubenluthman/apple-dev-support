@@ -37,6 +37,7 @@ public enum OffscreenWindows {
     /// installed afterward.
     @discardableResult
     public static func install(showWindowsFlag: String) -> Bool {
+        EventPool.install()
         if Hook.state != nil { return true }
         if ProcessInfo.processInfo.environment[showWindowsFlag] == "1" { return false }
         Hook.install()
