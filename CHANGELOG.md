@@ -2,6 +2,8 @@
 
 All notable changes to apple-dev-support (called apple-app-support before 0.2.0) are documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
+## [0.2.5] - Unreleased
+
 ## [0.2.4] - 2026-12-16
 
 - Windows a test closes are now freed while an async test waits: `TestWindow.make` and `OffscreenWindows.install` give each event its own autorelease pool.
