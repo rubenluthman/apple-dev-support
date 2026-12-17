@@ -4,6 +4,8 @@ All notable changes to apple-dev-support (called apple-app-support before 0.2.0)
 
 ## [0.2.5] - Unreleased
 
+- Add `Capture.frame(of:rect:appearance:timeout:)` to `AppleTestSupportAppKit`: one capture for every in-test shot and pixel read, which waits for a display pass and two matching captures and refuses a blank frame in Light and Dark. Replace your own `cacheDisplay` code with it (not tests that time the draw itself).
+
 ## [0.2.4] - 2026-12-16
 
 - Windows a test closes are now freed while an async test waits: `TestWindow.make` and `OffscreenWindows.install` give each event its own autorelease pool.

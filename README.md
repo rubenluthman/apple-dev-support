@@ -23,6 +23,7 @@ Most of the package is about tests that run inside a real app: tests that must n
 | A speed assertion fails a commit because the machine was busy. | `SpeedRun` ([docs](docs/test-support.md)) |
 | A method swizzle left in place changes every later test. | `SwizzleSet` ([docs](docs/test-support.md)) |
 | A pixel test that counts "not white" calls a blank dark canvas all ink. | `PixelProbe` ([docs](docs/test-support-appkit.md)) |
+| A test shoots a view before it has drawn and saves or compares a blank image. | `Capture` ([docs](docs/test-support-appkit.md)) |
 | A random test fails with a seed nobody can find in the log, or with hundreds of steps when three would show the bug. | `TestSeed`, `SplitMix64`, `shrink` ([docs](docs/test-support.md)) |
 
 ## Requirements
