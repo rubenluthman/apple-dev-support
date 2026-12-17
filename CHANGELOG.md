@@ -2,7 +2,7 @@
 
 All notable changes to apple-dev-support (called apple-app-support before 0.2.0) are documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
-## [0.2.5] - Unreleased
+## [0.2.5] - 2026-12-17
 
 - Add `Capture.frame(of:rect:appearance:timeout:)` to `AppleTestSupportAppKit`: one capture for every in-test shot and pixel read, which waits for a display pass and two matching captures and refuses a blank frame in Light and Dark. Replace your own `cacheDisplay` code with it (not tests that time the draw itself).
 
