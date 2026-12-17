@@ -6,7 +6,7 @@ Shared code for Apple apps and their tests. Three products: `AppleAppSupport` (a
 
 ```bash
 swift test                    # host-native tests, no simulator
-./scripts/verify_commit.sh    # tests plus the shared commit checks; needs vale and gitleaks
+./scripts/verify_commit.sh    # tests plus the shared commit checks; needs vale and the pinned betterleaks from scripts/install-hooks.sh
 scripts/install-hooks.sh      # once after cloning
 ```
 
