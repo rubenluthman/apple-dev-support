@@ -2,9 +2,6 @@
 
 ## Active for consumers
 
-- After the next release, measure whether a consumer that runs `TestWindow.make` or `.windowScope` under `swift test`, with no app host, also leaves closed windows alive until the process exits.
-
-
 ## Active in the package
 
 - Make `PixelProbe.inkPixelCount` read one pixel buffer instead of calling `colorAt` for each pixel. Measured 2026-12-17 in a debug build: a 1440×900 window at 2× (5.2 M pixels) took 13.4–13.6 s per count over 7 runs, while the capture helper's buffer read of the same window, two captures and a blank check included, took 0.45 s. A test that counts ink on a full window spends seconds where it could spend a fraction of one. Must not break: `PixelProbe`'s counts, checked against its current tests and against `Frame.inkPixelCount` on the same capture.
