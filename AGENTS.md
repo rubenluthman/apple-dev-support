@@ -17,7 +17,6 @@ scripts/install-hooks.sh      # once after cloning
 - **`README.md` is for a stranger.** It says what each piece does and how to use it, with no internal history.
 - **Public names are an API.** Rename or remove one only after a deprecation (`@available(*, deprecated, renamed:)`) that lasts at least one minor release.
 - **Public:** everything committed is read by strangers, so it describes the package, never the machines or projects that use it.
-- Releases reach consumers through the shared roll-out. A consumer's pin moves only through it, and its code stays with its own sessions. Work a consumer needs, such as a design question its app must settle, goes as an item in that app's `ROADMAP.md`: commit that file alone, after checking that no other session has uncommitted edits to it.
 
 ## Targets
 
