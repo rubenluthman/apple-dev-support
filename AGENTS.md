@@ -5,7 +5,7 @@ Shared code for Apple apps and their tests. Three products: `AppleAppSupport` (a
 ## Commands
 
 - `scripts/install-hooks.sh` once after cloning; it installs the pinned betterleaks.
-- `./scripts/verify_commit.sh` is the full gate (needs `vale`).
+- `./scripts/verify_commit.sh` is the full gate.
 - `swift test` runs the host-native tests alone, with no simulator.
 
 ## Rules
