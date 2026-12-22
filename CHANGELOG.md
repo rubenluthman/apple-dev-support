@@ -2,6 +2,10 @@
 
 All notable changes to apple-dev-support (called apple-app-support before 0.2.0) are documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
+## [0.2.6] - Unreleased
+
+- `FolderBookmark.withAccess` treats a folder in the Trash as unreachable, because what is written there goes when the Trash is emptied. The bookmark is kept, so the folder works again once it is put back. `FolderBookmark.isInTrash(_:)` tells that case from a missing folder.
+
 ## [0.2.5] - 2026-12-17
 
 - Add `Capture.frame(of:rect:appearance:timeout:)` to `AppleTestSupportAppKit`: one capture for every in-test shot and pixel read, which waits for a display pass and two matching captures and refuses a blank frame in Light and Dark. Replace your own `cacheDisplay` code with it (not tests that time the draw itself).

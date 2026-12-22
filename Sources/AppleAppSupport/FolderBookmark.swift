@@ -45,12 +45,25 @@ public struct FolderBookmark: @unchecked Sendable {
     }
 
     /// Runs `body` with the resolved folder inside its security scope, and ends the scope afterwards.
-    /// Returns `nil` without running `body` when no folder is stored or it is no longer reachable.
+    /// Returns `nil` without running `body` when no folder is stored, it is no longer reachable, or it is in the
+    /// Trash. What is written there goes when the Trash is emptied; `resolve()` still returns the folder.
     public func withAccess<T>(_ body: (URL) throws -> T) rethrows -> T? {
         guard let folder = resolve() else { return nil }
         return try Self.withAccess(to: folder) {
-            guard (try? folder.checkResourceIsReachable()) == true else { return nil }
+            guard (try? folder.checkResourceIsReachable()) == true, !Self.isInTrash(folder) else { return nil }
             return try body(folder)
+        }
+    }
+
+    /// Whether `url` is in the Trash. A bookmark follows a folder there, and the folder stays reachable.
+    public static func isInTrash(_ url: URL) -> Bool {
+        // On iOS the system's Trash directory is the app's own, so a folder another provider moved to its Trash
+        // shows only by the name of a parent folder.
+        if !Set(url.pathComponents).isDisjoint(with: [".Trash", ".Trashes"]) { return true }
+        return withAccess(to: url) {
+            var relationship = FileManager.URLRelationship.other
+            try? FileManager.default.getRelationship(&relationship, of: .trashDirectory, in: [], toItemAt: url)
+            return relationship != .other
         }
     }
 

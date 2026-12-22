@@ -71,6 +71,39 @@ import Testing
         #expect(bookmark.withAccess { _ in 1 } == nil)
     }
 
+    #if os(macOS)
+    @Test func aFolderInTheTrashIsNotReachableUntilItIsPutBack() throws {
+        let (defaults, cleanup) = try makeDefaults()
+        defer { cleanup() }
+        let folder = try makeFolder()
+        defer { try? FileManager.default.removeItem(at: folder.deletingLastPathComponent()) }
+        let bookmark = FolderBookmark(key: key, defaults: defaults)
+        try bookmark.save(folder)
+        #expect(!FolderBookmark.isInTrash(folder))
+
+        var result: NSURL?
+        try FileManager.default.trashItem(at: folder, resultingItemURL: &result)
+        let trashed = try #require(result as URL?)
+        defer { try? FileManager.default.removeItem(at: trashed) }
+        #expect(bookmark.withAccess { _ in 1 } == nil)
+        let resolved = try #require(bookmark.resolve())
+        #expect(FolderBookmark.isInTrash(resolved))
+
+        try FileManager.default.moveItem(at: trashed, to: folder)
+        #expect(bookmark.withAccess { _ in 1 } == 1)
+    }
+    #endif
+
+    @Test(arguments: ["/v/.Trash/chosen", "/v/.Trashes/501/chosen", "/v/.Trash"])
+    func aTrashFolderIsKnownByItsName(path: String) {
+        #expect(FolderBookmark.isInTrash(URL(fileURLWithPath: path, isDirectory: true)))
+    }
+
+    @Test(arguments: ["/v/Trash/chosen", "/v/my.Trash/chosen", "/v/chosen"])
+    func anotherFolderIsNotTheTrash(path: String) {
+        #expect(!FolderBookmark.isInTrash(URL(fileURLWithPath: path, isDirectory: true)))
+    }
+
     @Test func clearForgetsTheFolder() throws {
         let (defaults, cleanup) = try makeDefaults()
         defer { cleanup() }
