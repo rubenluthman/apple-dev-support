@@ -2,7 +2,7 @@
 
 All notable changes to apple-dev-support (called apple-app-support before 0.2.0) are documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
-## [0.2.6] - Unreleased
+## [0.2.6] - 2026-12-22
 
 - `FolderBookmark.withAccess` treats a folder in the Trash as unreachable, because what is written there goes when the Trash is emptied. The bookmark is kept, so the folder works again once it is put back. `FolderBookmark.isInTrash(_:)` tells that case from a missing folder.
 

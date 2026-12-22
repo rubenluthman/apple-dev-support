@@ -33,7 +33,7 @@ Swift 6.2 or later (Xcode 26 or later), macOS 14 or iOS 17. The whole package ne
 ## Install
 
 ```swift
-.package(url: "https://github.com/rubenluthman/apple-dev-support", from: "0.2.5")
+.package(url: "https://github.com/rubenluthman/apple-dev-support", from: "0.2.6")
 ```
 
 Add `AppleAppSupport` to an app target. Add `AppleTestSupport` to a test target, and `AppleTestSupportAppKit` as well when the tests make windows or read pixels.
