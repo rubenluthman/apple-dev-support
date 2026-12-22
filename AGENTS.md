@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Shared code for Apple apps and their tests. Three products: `AppleAppSupport` (a debounced action with a generation counter, a folder bookmark store), `AppleTestSupport` (wait for a condition, isolate `UserDefaults`, undo method swizzles, gate wall-clock assertions, seeded random tests) and `AppleTestSupportAppKit` (test windows, pixel counts). Swift 6, Swift Testing. Public repository.
+Shared code for Apple apps and their tests. Three products: `AppleAppSupport` (a debounced action with a generation counter, a folder bookmark store), `AppleTestSupport` (wait for a condition, isolate `UserDefaults`, undo method swizzles, gate wall-clock assertions, seeded random tests) and `AppleTestSupportAppKit` (test windows, pixel counts, a capture helper that refuses blank or changing frames). Swift 6, Swift Testing. Public repository.
 
 ## Commands
 
