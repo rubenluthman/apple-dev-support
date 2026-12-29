@@ -27,7 +27,7 @@ Keeps a user-chosen folder as a bookmark in `UserDefaults`, so it survives a mov
 let backup = FolderBookmark(key: "backupFolder")
 try backup.save(pickedURL)          // after the user picks a folder
 let url = backup.resolve()          // nil when unset or the folder is gone; a stale bookmark is refreshed
-let count = backup.withAccess { folder in try fileCount(in: folder) }   // nil when unreachable or in the Trash
+let count = try backup.withAccess { folder in try fileCount(in: folder) }   // nil when unreachable or in the Trash
 backup.clear()
 ```
 
