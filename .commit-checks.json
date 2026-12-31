@@ -40,5 +40,6 @@
       "Sources/*",
       "Tests/*"
     ]
-  }
+  },
+  "changelog_max_characters": 260
 }
